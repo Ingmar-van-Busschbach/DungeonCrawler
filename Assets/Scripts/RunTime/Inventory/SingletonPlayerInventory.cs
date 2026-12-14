@@ -5,6 +5,7 @@ namespace Inventory
     public class SingletonPlayerInventory : MonoBehaviour
     {
         public InventoryContainer inventory;
+        public InventoryOpener opener;
 
         public static SingletonPlayerInventory Instance;
 
@@ -30,7 +31,13 @@ namespace Inventory
                     inventory = gameObject.AddComponent<InventoryContainer>();
                 }
             }
-
+            if (opener == null)
+            {
+                if (!TryGetComponent(out opener))
+                {
+                    opener = gameObject.AddComponent<InventoryOpener>();
+                }
+            }
         }
     }
 }

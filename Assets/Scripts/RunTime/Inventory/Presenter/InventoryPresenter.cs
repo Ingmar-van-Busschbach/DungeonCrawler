@@ -6,7 +6,15 @@ namespace Inventory
     {
         [SerializeField] protected InventoryContainer inventory;
 
-        protected abstract void PresentInventory();
+        private void OnEnable()
+        {
+            inventory.onItemsChanged += PresentInventory;
+        }
+        private void OnDisable()
+        {
+            inventory.onItemsChanged -= PresentInventory;
+        }
+        public abstract void PresentInventory();
         public void ChangeInventorySorting(ESortType sortType)
         {
             inventory.sortType = sortType;

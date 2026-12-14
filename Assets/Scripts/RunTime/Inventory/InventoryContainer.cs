@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 namespace Inventory
 {
@@ -10,6 +11,7 @@ namespace Inventory
         private List<Item> items;
 
         public ESortType sortType;
+        public event Action onItemsChanged;
         public Item[] Items => items.ToArray();
 
         private void Awake()
@@ -33,11 +35,29 @@ namespace Inventory
         public void AddItem(Item item)
         {
             items.Add(item);
+            onItemsChanged?.Invoke();
         }
 
         public void RemoveItem(Item item)
         {
             items.Remove(item);
+            onItemsChanged?.Invoke();
+        }
+
+        public void SetSortType(int index)
+        {
+            switch (index)
+            {
+                case 0:
+                    sortType = ESortType.None;
+                    break;
+                case 1:
+                    sortType = ESortType.Alphabetical;
+                    break;
+                case 2:
+                    sortType = ESortType.Damage;
+                    break;
+            }
         }
 
         public Item[] GetSortedItems()

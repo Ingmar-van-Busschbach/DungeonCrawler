@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -34,7 +35,7 @@ public class SpawnRoomSelector : ProceduralGenerator
                     float distance = NavMeshDistanceCalculator.GetPathLength(path);
                     if (distance > length)
                     {
-                        Debug.Log("New spawn rooms found: Distance of " + distance);
+                        
                         length = distance;
                         dungeonWrapper.playerSpawnRoomIndex = i;
                         dungeonWrapper.bossSpawnRoomIndex = j;
@@ -46,6 +47,7 @@ public class SpawnRoomSelector : ProceduralGenerator
                 }
             }
         }
+        Debug.Log("New spawn rooms found: Distance of " + length);
         StartCoroutine(dungeonWrapper.ChangeDungeonStatus(DungeonWrapper.DungeonStatus.SpawnRoomSelected));
     }
 }

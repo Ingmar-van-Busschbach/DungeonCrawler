@@ -42,7 +42,7 @@ namespace Quests
 
         //private void Test()
         //{
-        //    EventBus<QuestEvent>.Publish(new QuestEvent("KillZombie", 1));
+        //    EventBus<QuestEvent>.Publish(new QuestEvent("KillSoldiers", 1));
         //}
 
         public void AddQuest(Quest quest)

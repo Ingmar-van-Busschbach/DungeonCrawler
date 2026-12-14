@@ -6,7 +6,7 @@ public class EnemyAttack : MonoBehaviour
 {
     [SerializeField] private DamageStruct weaponSettings;
     [SerializeField] private LayerMask layerMask;
-    [SerializeField] private float attackRange = 1.5f;
+    [SerializeField] private float attackRange = 2.0f;
 
     private EnemyGridMovement enemyGridMovement;
     private void OnEnable()
@@ -20,22 +20,14 @@ public class EnemyAttack : MonoBehaviour
         enemyGridMovement.onNearPlayer.RemoveListener(Attack);
     }
 
-    private void Attack()
+    private void Attack(PlayerGridMovement player)
     {
-        Collider[] hitColliders = Physics.OverlapBox(transform.position, new Vector3(attackRange, attackRange, attackRange), Quaternion.identity, layerMask);
-        if(hitColliders.Length > 0)
+        if (player.gameObject.TryGetComponent(out HealthContainer healthContainer))
         {
-            foreach(Collider collider in hitColliders)
+            if (player.gameObject.TryGetComponent(out StatusEffectContainer statusEffectContainer))
             {
-                if (collider.TryGetComponent(out HealthContainer healthContainer))
-                {
-                    if (collider.TryGetComponent(out StatusEffectContainer statusEffectContainer))
-                    {
-                        HitApplicationStrategy.ApplyHit(weaponSettings, healthContainer, statusEffectContainer);
-                    }
-                }
+                HitApplicationStrategy.ApplyHit(weaponSettings, healthContainer, statusEffectContainer);
             }
-            
         }
     }
 }

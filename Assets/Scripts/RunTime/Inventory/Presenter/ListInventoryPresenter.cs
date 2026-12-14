@@ -11,11 +11,11 @@ namespace Inventory
         {
             PresentInventory();
         }
-        protected override void PresentInventory()
+        public override void PresentInventory()
         {
             for(int i = 0; i < listParent.childCount; i++)
             {
-                Destroy(listParent.GetChild(0).gameObject);
+                Destroy(listParent.GetChild(i).gameObject);
             }
             Item[] items = inventory.GetSortedItems();
             for (int i = 0; i < items.Length; i++)

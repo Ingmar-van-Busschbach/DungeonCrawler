@@ -33,7 +33,11 @@ namespace Damage
             {
                 criticalTier++;
             }
-            float criticalDamage = this.criticalDamage.Value * criticalTier;
+            float criticalDamage = 1;
+            if(criticalTier > 0)
+            {
+                criticalDamage = this.criticalDamage.Value * criticalTier;
+            }
             DamageInstance damageInstance = new DamageInstance((int)criticalTier);
             foreach (DamageEntry damageEntry in elementalDamage)
             {

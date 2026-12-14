@@ -8,7 +8,7 @@ public class EnemyGridMovement : MonoBehaviour
 {
     [HideInInspector] public PlayerSpawner playerSpawner;
 
-    public UnityEvent onNearPlayer;
+    public UnityEvent<PlayerGridMovement> onNearPlayer;
 
     [Range(2, 10)][SerializeField] private float minimumDistanceToMove = 2f;
     [Range(0, 1)][SerializeField] private float randomMoveChance = 0.5f;
@@ -34,7 +34,7 @@ public class EnemyGridMovement : MonoBehaviour
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
         enemyRoomIdentifier = GetComponent<EnemyRoomIdentifier>();
-        random = new System.Random(1);
+        random = new System.Random();
     }
 
     private void OnDisable()
@@ -70,7 +70,8 @@ public class EnemyGridMovement : MonoBehaviour
         Vector3 direction = (playerMovement.gameObject.transform.position - transform.position);
         if (direction.magnitude < minimumDistanceToMove)
         {
-            onNearPlayer?.Invoke();
+            navMeshAgent.enabled = false;
+            onNearPlayer?.Invoke(playerMovement);
             return false;
         }
         if (randomFollowPlayer < randomMoveChance)
@@ -120,7 +121,17 @@ public class EnemyGridMovement : MonoBehaviour
         }
         direction += transform.position;
         direction = new Vector3(Mathf.Round(direction.x), Mathf.Round(direction.y), Mathf.Round(direction.z));
-        navMeshAgent.SetDestination(direction);
-        return true;
+        Vector2 location = new Vector2(direction.x, direction.z);
+        if (ServiceLocator.GetService<NavMeshLocationService>().GetLocationValid(location))
+        {
+            navMeshAgent.enabled = true;
+            navMeshAgent.SetDestination(direction);
+            ServiceLocator.GetService<NavMeshLocationService>().UpdateLocation(gameObject, location);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }

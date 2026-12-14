@@ -6,7 +6,9 @@ namespace Damage
     {
         public static void ApplyHit(DamageStruct damageStruct, HealthContainer health, StatusEffectContainer statusEffectContainer)
         {
+            
             DamageInstance damageInstance = damageStruct.CriticalDamage();
+            Debug.Log(damageInstance.damageEntries);
             health.ApplyDamage(damageInstance);
 
             StatusInstance statusInstance = damageStruct.StatusEffects();

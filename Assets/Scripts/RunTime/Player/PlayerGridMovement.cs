@@ -53,7 +53,7 @@ public class PlayerGridMovement : MonoBehaviour
         {
             return;
         }
-        Collider[] hitColliders = Physics.OverlapBox(transform.position + new Vector3(input.x, 1, input.y), new Vector3(0.8f, 0.8f, 0.8f), Quaternion.identity, layerMask);
+        Collider[] hitColliders = Physics.OverlapBox(transform.position + new Vector3(input.x, 1, input.y), new Vector3(0.5f, 0.5f, 0.5f), Quaternion.identity, layerMask);
         if(hitColliders.Length == 0)
         {
             Vector3 destination = transform.position + new Vector3(input.x, 0 , input.y);
