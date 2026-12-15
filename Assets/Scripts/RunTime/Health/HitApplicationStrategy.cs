@@ -8,7 +8,6 @@ namespace Damage
         {
             
             DamageInstance damageInstance = damageStruct.CriticalDamage();
-            Debug.Log(damageInstance.damageEntries);
             health.ApplyDamage(damageInstance);
 
             StatusInstance statusInstance = damageStruct.StatusEffects();

@@ -7,7 +7,7 @@ namespace Inventory
     public class WeaponItemData : ItemData
     {
         public DamageStruct damageSettings;
-
+        public float range;
         public WeaponItem CreateItem()
         {
             return new WeaponItem(this);

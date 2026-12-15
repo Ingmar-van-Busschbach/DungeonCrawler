@@ -5,7 +5,7 @@ namespace Inventory
 {
     public class ItemGiver : MonoBehaviour
     {
-        [SerializeField] LootTableEntry table;
+        [SerializeField] LootTableSO table;
         System.Random random;
         private void Start()
         {
@@ -14,7 +14,7 @@ namespace Inventory
 
         public void GiveItem()
         {
-            ItemData itemData = table.GetItem(random);
+            ItemData itemData = table.lootTableEntry.GetItem(random);
             WeaponItemData weaponItem = itemData as WeaponItemData;
             if (weaponItem != null)
             {

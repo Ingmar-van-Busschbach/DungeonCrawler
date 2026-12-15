@@ -13,10 +13,15 @@ public class PlayerGridMovement : MonoBehaviour
     private bool canMove = true;
 
 
-    private void Start()
+    private void OnEnable()
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
         SingletonEnemyTurnManager.Instance.enemyTurnManager.onEnemyTurnCompleted += OnEnemyMoveCompleted;
+    }
+
+    private void OnDisable()
+    {
+        SingletonEnemyTurnManager.Instance.enemyTurnManager.onEnemyTurnCompleted -= OnEnemyMoveCompleted;
     }
 
     private void FixedUpdate()

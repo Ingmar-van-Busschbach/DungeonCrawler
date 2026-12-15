@@ -43,9 +43,13 @@ public class EnemyGridMovement : MonoBehaviour
     }
 
     private void FixedUpdate()
-    {
+    {   
         hasPath |= navMeshAgent.hasPath;
         if (!hasPath)
+        {
+            return;
+        }
+        if (!navMeshAgent.enabled)
         {
             return;
         }

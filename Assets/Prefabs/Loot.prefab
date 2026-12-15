@@ -107,19 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e4af2ac04b056745b274f35605d377c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.ItemGiver
-  table:
-    subTable:
-    - subTable: []
-      item: {fileID: 11400000, guid: fb3d36bbae2ef2342b9b04afbad08751, type: 2}
-      weight: 10
-    - subTable: []
-      item: {fileID: 11400000, guid: 7ec6a2958df2c1a4e9228061aa2ed38d, type: 2}
-      weight: 5
-    - subTable: []
-      item: {fileID: 11400000, guid: f9511e7ac1c8fd343bb582cac060ea37, type: 2}
-      weight: 2
-    item: {fileID: 11400000, guid: fb3d36bbae2ef2342b9b04afbad08751, type: 2}
-    weight: 0
+  table: {fileID: 11400000, guid: 90c099ab2036fd0449214a84162747e5, type: 2}
 --- !u!54 &5507920377533568706
 Rigidbody:
   m_ObjectHideFlags: 0

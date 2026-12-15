@@ -43,3 +43,4 @@ MonoBehaviour:
     statusDuration:
       value: 5
       buffs: []
+  range: 2

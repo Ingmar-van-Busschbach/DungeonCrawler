@@ -11,12 +11,22 @@ public class HealthDisplaySubscriber : MonoBehaviour
 
     private void OnEnable()
     {
-        playerSpawner.onPlayerSpawned += OnPlayerSpawned;
+        if (playerSpawner != null)
+        {
+            playerSpawner.onPlayerSpawned += OnPlayerSpawned;
+        }
+        if(healthContainer != null)
+        {
+            healthContainer.OnHealthChanged += OnHealthChanged;
+        }
     }
 
     private void OnDisable()
     {
-        playerSpawner.onPlayerSpawned -= OnPlayerSpawned;
+        if (playerSpawner != null)
+        {
+            playerSpawner.onPlayerSpawned -= OnPlayerSpawned;
+        }
         if(healthContainer != null)
         {
             healthContainer.OnHealthChanged -= OnHealthChanged;

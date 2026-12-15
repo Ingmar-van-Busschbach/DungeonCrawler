@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using Buffables;
+using UnityEngine.Events;
 
 namespace Damage
 {
@@ -16,6 +17,7 @@ namespace Damage
         public event Action<float, float> OnHealthChanged;
         public event Action<float, int> OnDamageDisplay;
         public event Action OnDeath;
+        public UnityEvent OnDeathUnityEvent;
         
         public float CurrentHealth
         {
@@ -29,6 +31,7 @@ namespace Damage
                 if(currentHealth <= 0)
                 {
                     OnDeath?.Invoke();
+                    OnDeathUnityEvent?.Invoke();
                 }
                 if(currentHealth > maxHealth.Value)
                 {

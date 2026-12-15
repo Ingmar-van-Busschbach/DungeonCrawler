@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 4067749445381161500}
   - component: {fileID: 7366266810626860553}
   - component: {fileID: 7186199534551953459}
+  - component: {fileID: 4957452195414630142}
+  - component: {fileID: 4600284174006529081}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -157,9 +159,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damage.HealthContainer
   maxHealth:
-    value: 10
+    value: 25
     buffs: []
   damageReductionStrategies: []
+  OnDeathUnityEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &6813696641245322319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,7 +251,19 @@ MonoBehaviour:
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4957452195414630142}
+        m_TargetAssemblyTypeName: PlayerAttack, Assembly-CSharp
+        m_MethodName: Attack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 6c2ab1b8-8984-453a-af3d-a3c78ae1679a
     m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
@@ -361,3 +378,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33a6a871ab46e164199451c2cb1eefa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryOpenerInput
+--- !u!114 &4957452195414630142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668811300614004894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c8e23043d93a304aa386529dd9c2827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &4600284174006529081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668811300614004894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397e8645105df5d448b0f44e254b4cfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XP.XPContainerServiceRegister
+  xpContainer: {fileID: 181159362882017248}
