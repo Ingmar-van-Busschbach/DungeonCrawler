@@ -5,6 +5,7 @@ namespace Damage
         public EDamageType statusType;
         public float remainingDuration;
         public readonly float statusDamage;
+        public int stacks;
 
         public StatusEntry(EDamageType statusType, float remainingDuration, float statusDamage)
         {

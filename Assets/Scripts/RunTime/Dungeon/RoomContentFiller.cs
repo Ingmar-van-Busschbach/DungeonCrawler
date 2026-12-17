@@ -1,3 +1,4 @@
+using Inventory;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,10 +11,12 @@ public class RoomContentFiller : ProceduralGenerator
     [Range(0, 3)][SerializeField] private int roomMinFillAmount;
     [Range(0, 10)][SerializeField] private int roomMaxFillAmount;
     [Range(0, 10)][SerializeField] private float radius = 4;
+    [Range(0, 1)][SerializeField] private float secondEnemyChance = 0.2f;
 
 
     [SerializeField] private GameObject lootPrefab;
     [SerializeField] private EnemyGridMovement enemyPrefab;
+    [SerializeField] private EnemyGridMovement enemyPrefab2;
 
     private System.Random numberGenerator;
 
@@ -51,11 +54,21 @@ public class RoomContentFiller : ProceduralGenerator
                 int randomLootChance = numberGenerator.Next(0, 100);
                 if (randomLootChance <= lootChancePercent)
                 {
-                    Instantiate(lootPrefab, new Vector3(points[j].x, 0, points[j].y) + roomLocation, Quaternion.identity);
+                    GameObject loot = Instantiate(lootPrefab, new Vector3(points[j].x, 0, points[j].y) + roomLocation, Quaternion.identity);
+                    ItemGiver itemGiver = loot.GetComponentInChildren<ItemGiver>();
+                    itemGiver.random = new System.Random(numberGenerator.Next());
                 }
                 else
                 {
-                    EnemyGridMovement enemy = Instantiate(enemyPrefab, new Vector3(points[j].x, 0, points[j].y) + roomLocation, Quaternion.identity);
+                    EnemyGridMovement enemy;
+                    if ((float)j / (float) randomFillAmount > 1 - secondEnemyChance)
+                    {
+                        enemy = Instantiate(enemyPrefab2, new Vector3(points[j].x, 0, points[j].y) + roomLocation, Quaternion.identity);
+                    }
+                    else
+                    {
+                        enemy = Instantiate(enemyPrefab, new Vector3(points[j].x, 0, points[j].y) + roomLocation, Quaternion.identity);
+                    }
                     enemy.playerSpawner = spawner;
                     SingletonEnemyTurnManager.Instance.enemyTurnManager.enemies.Add(enemy);
                     enemy.name = "Enemy " + SingletonEnemyTurnManager.Instance.enemyTurnManager.enemies.Count;

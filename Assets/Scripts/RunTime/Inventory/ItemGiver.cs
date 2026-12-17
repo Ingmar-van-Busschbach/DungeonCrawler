@@ -1,16 +1,13 @@
 using EventBus;
+using System;
 using UnityEngine;
 
 namespace Inventory
 {
     public class ItemGiver : MonoBehaviour
     {
-        [SerializeField] LootTableSO table;
-        System.Random random;
-        private void Start()
-        {
-            random = new System.Random(0);
-        }
+        [SerializeField] private LootTableSO table;
+        [NonSerialized] public System.Random random;
 
         public void GiveItem()
         {

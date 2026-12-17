@@ -163,7 +163,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   minimumDistanceToMove: 2
-  randomMoveChance: 0.1
+  randomMoveChance: 1
 --- !u!114 &3946947163283250003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,13 +213,13 @@ MonoBehaviour:
       value: 1
       buffs: []
     statusChance:
-      value: 1
+      value: 100
       buffs: []
     statusDamage:
       value: 1
       buffs: []
     statusDuration:
-      value: 1
+      value: 3
       buffs: []
   layerMask:
     serializedVersion: 2
