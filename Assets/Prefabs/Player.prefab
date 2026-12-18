@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 7186199534551953459}
   - component: {fileID: 4957452195414630142}
   - component: {fileID: 4600284174006529081}
+  - component: {fileID: 1141041045311690676}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -346,6 +347,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 36d1f4f7-6c22-41aa-b52b-035ae717bc69
     m_ActionName: 'Player/Inventory[/Keyboard/i]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1141041045311690676}
+        m_TargetAssemblyTypeName: StatusScreenOpenerInput, Assembly-CSharp
+        m_MethodName: ChangeInventoryVisibility
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: e56ece20-852e-4ca0-bbf2-f5a14e08d857
+    m_ActionName: 'Player/Status[/Keyboard/u]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -406,3 +423,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XP.XPContainerServiceRegister
   xpContainer: {fileID: 181159362882017248}
+--- !u!114 &1141041045311690676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668811300614004894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24b29fa3735d919479925cd636d6b916, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusScreenOpenerInput

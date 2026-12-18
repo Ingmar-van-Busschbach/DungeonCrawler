@@ -6,7 +6,7 @@ public class EnemyTurnManager : MonoBehaviour
 {
     public event Action onEnemyTurnCompleted;
     public event Action onPlayerTurnCompleted;
-    public List<EnemyGridMovement> enemies;
+    public List<ITurnActor> enemies = new();
 
     public void OnEnemyTurnCompleted()
     {
@@ -16,9 +16,9 @@ public class EnemyTurnManager : MonoBehaviour
     public void OnPlayerTurnCompleted()
     {
         bool enemyCanMove = false;
-        foreach(EnemyGridMovement enemy in enemies)
+        foreach(ITurnActor enemy in enemies)
         {
-            if (enemy.Move())
+            if (enemy.TakeTurn())
             {
                 enemyCanMove = true;
             }

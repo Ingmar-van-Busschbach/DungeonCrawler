@@ -4,6 +4,6 @@ public class EnemyDeregister : MonoBehaviour
 {
     public void Deregister()
     {
-        SingletonEnemyTurnManager.Instance.enemyTurnManager.enemies.Remove(gameObject.GetComponent<EnemyGridMovement>());
+        SingletonEnemyTurnManager.Instance.enemyTurnManager.enemies.Remove(gameObject.GetComponent<ITurnActor>());
     }
 }

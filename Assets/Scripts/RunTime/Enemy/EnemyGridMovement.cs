@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent (typeof(EnemyRoomIdentifier))]
-public class EnemyGridMovement : MonoBehaviour
+public class EnemyGridMovement : MonoBehaviour, ITurnActor
 {
     [HideInInspector] public PlayerSpawner playerSpawner;
 
@@ -39,7 +39,10 @@ public class EnemyGridMovement : MonoBehaviour
 
     private void OnDisable()
     {
-        playerSpawner.onPlayerSpawned -= OnPlayerSpawned;
+        if (playerSpawner != null)
+        {
+            playerSpawner.onPlayerSpawned -= OnPlayerSpawned;
+        }
     }
 
     private void FixedUpdate()
@@ -60,7 +63,7 @@ public class EnemyGridMovement : MonoBehaviour
         }
     }
 
-    public bool Move()
+    public bool TakeTurn()
     {
         if(playerCameraSwitcher == null)
         {

@@ -24,12 +24,12 @@ public class PlayerAttack : MonoBehaviour
     }
     public void Attack(InputAction.CallbackContext context)
     {
-        if (!canAttack)
-        {
-            return;
-        }
         if (context.performed)
         {
+            if (!canAttack)
+            {
+                return;
+            }
             WeaponItem weaponItem = ServiceLocator.GetService<SelectedWeapon>().selectedWeapon;
             if (weaponItem != null)
             {

@@ -17,6 +17,8 @@ public class RoomContentFiller : ProceduralGenerator
     [SerializeField] private GameObject lootPrefab;
     [SerializeField] private EnemyGridMovement enemyPrefab;
     [SerializeField] private EnemyGridMovement enemyPrefab2;
+    [SerializeField] private BossController bossPrefab;
+    [SerializeField] private Transform visualizerParent;
 
     private System.Random numberGenerator;
 
@@ -43,6 +45,15 @@ public class RoomContentFiller : ProceduralGenerator
             }
             if (i == dungeonWrapper.bossSpawnRoomIndex)
             {
+                Vector2 position2D = dungeonWrapper.reducedRooms[i].room.center;
+                position2D = new Vector2(Mathf.Round(position2D.x), Mathf.Round(position2D.y));
+                BossController enemy = Instantiate(bossPrefab, new Vector3(position2D.x, 0, position2D.y), Quaternion.identity);
+                enemy.playerSpawner = spawner;
+                SingletonEnemyTurnManager.Instance.enemyTurnManager.enemies.Add(enemy);
+                enemy.name = "Boss";
+                spawner.onPlayerSpawned += enemy.OnPlayerSpawned;
+                BossAttackVisualizer visualizer = enemy.gameObject.GetComponent<BossAttackVisualizer>();
+                visualizer.parent = visualizerParent;
                 continue;
             }
             List<Vector2> points = PoissonDiscSampling.GeneratePoints(radius, dungeonWrapper.reducedRooms[i].room.size - new Vector2(2 * radius, 2 * radius), seed, 20);

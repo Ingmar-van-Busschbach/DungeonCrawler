@@ -520,6 +520,7 @@ MonoBehaviour:
   lootPrefab: {fileID: 6200720779111275133, guid: e502f02ccf99c044d902ad7b3cc4ed91, type: 3}
   enemyPrefab: {fileID: 3944917693365725693, guid: 513e95e615686fe498b17bf2e24a041a, type: 3}
   enemyPrefab2: {fileID: 3944917693365725693, guid: 23c34741d99b39b4c818a1dad30d0ee6, type: 3}
+  bossPrefab: {fileID: 4356635928971395246, guid: 1fc1d25d8f60b7641887146447510f0a, type: 3}
 --- !u!1 &101163450
 GameObject:
   m_ObjectHideFlags: 0
@@ -4497,7 +4498,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 252fe85b263351e418676e730b70b4d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurnManager
-  enemies: []
+--- !u!1 &1675763393
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1675763396}
+  - component: {fileID: 1675763395}
+  - component: {fileID: 1675763394}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1675763394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675763393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167a40519531c07418efdd8841028b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryOpener
+  inventory: {fileID: 624635714}
+--- !u!114 &1675763395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675763393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb53273dc244ae14783f48434551a220, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SingletonStatusScreenOpener
+  opener: {fileID: 1675763394}
+--- !u!4 &1675763396
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675763393}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 28058.836}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1683722360
 GameObject:
   m_ObjectHideFlags: 0
@@ -4959,3 +5018,4 @@ SceneRoots:
   - {fileID: 30188558}
   - {fileID: 1652171375}
   - {fileID: 1187010582}
+  - {fileID: 1675763396}
