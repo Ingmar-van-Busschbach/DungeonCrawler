@@ -23,5 +23,17 @@ MonoBehaviour:
     - subTable: []
       item: {fileID: 11400000, guid: f9511e7ac1c8fd343bb582cac060ea37, type: 2}
       weight: 2
+    - subTable:
+      - subTable: []
+        item: {fileID: 11400000, guid: 285d416dab9145f40a099856f9009cb3, type: 2}
+        weight: 15
+      - subTable: []
+        item: {fileID: 11400000, guid: a893173346948494fabe9ff96695feec, type: 2}
+        weight: 5
+      - subTable: []
+        item: {fileID: 11400000, guid: d09057dfdba771a46882642ec4e9f246, type: 2}
+        weight: 1
+      item: {fileID: 11400000, guid: 285d416dab9145f40a099856f9009cb3, type: 2}
+      weight: 15
     item: {fileID: 11400000, guid: fb3d36bbae2ef2342b9b04afbad08751, type: 2}
     weight: 0

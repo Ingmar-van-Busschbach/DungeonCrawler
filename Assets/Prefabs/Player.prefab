@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 4957452195414630142}
   - component: {fileID: 4600284174006529081}
   - component: {fileID: 1141041045311690676}
+  - component: {fileID: 7909554522198119342}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -190,7 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84bd749fcfd324d4da0ff957db5b1aa2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XP.XPContainer
-  xpNeededPerLevelUp: 050000000f00000019000000i
+  xpNeededPerLevelUp: 050000000f00000019000000230000002d000000i
   currentXP: 0
   currentLevel: 0
 --- !u!114 &6249778102615991496
@@ -435,3 +436,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24b29fa3735d919479925cd636d6b916, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusScreenOpenerInput
+--- !u!114 &7909554522198119342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668811300614004894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0836810041a5ae34dbf1cb5ba6199f25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XP.LevelUpGiver
+  level2:
+    buff:
+      name: CritBuff
+      value: 1.3
+      buffType: 3
+    buffCategory: 1
+  level3:
+    buff:
+      name: StatusBuff
+      value: 1.3
+      buffType: 3
+    buffCategory: 3
+  level4:
+    buff:
+      name: DamageBuff
+      value: 1.3
+      buffType: 3
+    buffCategory: 0
+  xpContainer: {fileID: 181159362882017248}

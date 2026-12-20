@@ -5,7 +5,7 @@ namespace Inventory
 {
     public class WeaponItem : Item
     {
-        public DamageStruct damageSettings { get; private set; }
+        public DamageStruct damageSettings;
         public float range;
         public WeaponItem(WeaponItemData itemData)
         {

@@ -1,3 +1,4 @@
+using Damage;
 using System;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -28,6 +29,8 @@ public class PlayerSpawner : ProceduralGenerator
         Vector3 position3D = new Vector3(position2D.x, 0, position2D.y);
         playerCamera.transform.position = position3D;
         PlayerGridMovement player = Instantiate(playerPrefab, position3D, Quaternion.identity);
+        HealthContainer healthContainer = player.gameObject.GetComponent<HealthContainer>();
+        ServiceLocator.RegisterService<HealthContainer>(healthContainer);
         onPlayerSpawned?.Invoke(player);
         StartCoroutine(dungeonWrapper.ChangeDungeonStatus(DungeonWrapper.DungeonStatus.PlayerSpawned));
     }

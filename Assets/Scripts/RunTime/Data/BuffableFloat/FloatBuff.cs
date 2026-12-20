@@ -5,9 +5,9 @@ namespace Buffables
     [Serializable]
     public struct FloatBuff
     {
-        public readonly string name;
-        public readonly float value;
-        public readonly EFloatBuffType buffType;
+        public string name;
+        public float value;
+        public EFloatBuffType buffType;
 
         public FloatBuff(string name, float value, EFloatBuffType buffType)
         {

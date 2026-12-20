@@ -8,7 +8,7 @@ namespace Buffables
     public class BuffableFloat
     {
         [SerializeField] private float value;
-        [SerializeField] private List<FloatBuff> buffs = new();
+        public List<FloatBuff> buffs = new();
         public Action<FloatBuff> onBuffAdded;
         public Action<FloatBuff> onBuffRemoved;
 

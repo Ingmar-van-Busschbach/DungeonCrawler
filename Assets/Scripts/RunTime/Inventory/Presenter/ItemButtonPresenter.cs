@@ -1,3 +1,4 @@
+using Damage;
 using UnityEngine.UI;
 using Weapon;
 
@@ -23,6 +24,12 @@ namespace Inventory
             if(weaponItem != null )
             {
                 ServiceLocator.GetService<SelectedWeapon>().SelectWeapon(weaponItem);
+            }
+            HealthItem healthItem = item as HealthItem;
+            if(healthItem != null )
+            {
+                ServiceLocator.GetService<HealthContainer>().CurrentHealth += healthItem.healthAmount;
+                SingletonPlayerInventory.Instance.inventory.RemoveItem(healthItem);
             }
         }
     }

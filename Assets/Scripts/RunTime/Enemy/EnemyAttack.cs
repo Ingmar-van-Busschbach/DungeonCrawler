@@ -6,7 +6,6 @@ public class EnemyAttack : MonoBehaviour
 {
     [SerializeField] private DamageStruct weaponSettings;
     [SerializeField] private LayerMask layerMask;
-    [SerializeField] private float attackRange = 2.0f;
 
     private EnemyGridMovement enemyGridMovement;
     private void OnEnable()

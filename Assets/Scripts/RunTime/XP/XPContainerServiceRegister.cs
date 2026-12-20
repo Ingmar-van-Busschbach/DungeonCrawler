@@ -6,7 +6,7 @@ namespace XP
     {
         [SerializeField] private XPContainer xpContainer;
 
-        private void Start()
+        private void OnEnable()
         {
             ServiceLocator.RegisterService<XPContainer>(xpContainer);
         }

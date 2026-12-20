@@ -26,16 +26,13 @@ namespace XP
             {
                 value = Mathf.Abs(value);
                 currentXP = value;
-                if (currentLevel < xpNeededPerLevelUp.Count - 1)
+                while(currentLevel < xpNeededPerLevelUp.Count - 1 && currentXP > xpNeededPerLevelUp[currentLevel])
                 {
-                    if (currentXP > xpNeededPerLevelUp[currentLevel])
-                    {
-                        currentXP -= xpNeededPerLevelUp[currentLevel];
-                        currentLevel++;
-                        onLevelUp?.Invoke(currentLevel);
-                    }
+                    currentXP -= xpNeededPerLevelUp[currentLevel];
+                    currentLevel++;
+                    onLevelUp?.Invoke(currentLevel);
                 }
-                else
+                if(currentLevel == xpNeededPerLevelUp.Count -1)
                 {
                     if (currentXP > xpNeededPerLevelUp[currentLevel])
                     {
@@ -49,6 +46,7 @@ namespace XP
 
         private void Start()
         {
+            CurrentXP += 60;
             init?.Invoke(currentXP, xpNeededPerLevelUp[currentLevel], currentLevel);
         }
     }
