@@ -448,22 +448,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0836810041a5ae34dbf1cb5ba6199f25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XP.LevelUpGiver
-  level2:
-    buff:
-      name: CritBuff
+  levelUpBuffs:
+  - buff:
+      name: Critical Chance
       value: 1.3
       buffType: 3
     buffCategory: 1
-  level3:
-    buff:
-      name: StatusBuff
+  - buff:
+      name: Status Chance
       value: 1.3
       buffType: 3
     buffCategory: 3
-  level4:
-    buff:
-      name: DamageBuff
+  - buff:
+      name: Damage
       value: 1.3
       buffType: 3
     buffCategory: 0
+  - buff:
+      name: Critical Damage
+      value: 1.3
+      buffType: 3
+    buffCategory: 2
   xpContainer: {fileID: 181159362882017248}

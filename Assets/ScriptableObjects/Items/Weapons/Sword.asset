@@ -18,7 +18,10 @@ MonoBehaviour:
   damageSettings:
     baseDamageMultiplier:
       value: 1
-      buffs: []
+      buffs:
+      - name: DamageBuff
+        value: 1.3
+        buffType: 3
     elementalDamage:
     - damage:
         value: 0.7
@@ -34,13 +37,19 @@ MonoBehaviour:
       damageType: 3
     criticalChance:
       value: 30
-      buffs: []
+      buffs:
+      - name: CritBuff
+        value: 1.3
+        buffType: 3
     criticalDamage:
-      value: 1.2
+      value: 1.3
       buffs: []
     statusChance:
       value: 30
-      buffs: []
+      buffs:
+      - name: StatusBuff
+        value: 1.3
+        buffType: 3
     statusDamage:
       value: 1
       buffs: []

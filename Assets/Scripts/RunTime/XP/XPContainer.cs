@@ -46,7 +46,6 @@ namespace XP
 
         private void Start()
         {
-            CurrentXP += 60;
             init?.Invoke(currentXP, xpNeededPerLevelUp[currentLevel], currentLevel);
         }
     }

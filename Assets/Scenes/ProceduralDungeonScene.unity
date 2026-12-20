@@ -521,6 +521,7 @@ MonoBehaviour:
   enemyPrefab: {fileID: 3944917693365725693, guid: 513e95e615686fe498b17bf2e24a041a, type: 3}
   enemyPrefab2: {fileID: 3944917693365725693, guid: 23c34741d99b39b4c818a1dad30d0ee6, type: 3}
   bossPrefab: {fileID: 4356635928971395246, guid: 1fc1d25d8f60b7641887146447510f0a, type: 3}
+  visualizerParent: {fileID: 0}
 --- !u!1 &101163450
 GameObject:
   m_ObjectHideFlags: 0
@@ -729,7 +730,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 274885661}
   m_HandleRect: {fileID: 274885660}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1130,7 +1131,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000060014805}
+  m_AnchoredPosition: {x: 0, y: 0.0008989452}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &238596605
@@ -1320,6 +1321,7 @@ GameObject:
   - component: {fileID: 328241818}
   - component: {fileID: 328241817}
   - component: {fileID: 328241816}
+  - component: {fileID: 328241820}
   m_Layer: 5
   m_Name: Scroll View
   m_TagString: Untagged
@@ -1433,6 +1435,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 328241814}
   m_CullTransparentMesh: 1
+--- !u!114 &328241820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328241814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f51c0e4d760ea294d8d9fbc028cf4906, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Buffables.BuffPresenter
+  listParent: {fileID: 238596604}
+  prefab: {fileID: 5402021437428844736, guid: f9b443a207931734684b6d323eda5b6a, type: 3}
 --- !u!1 &394466553
 GameObject:
   m_ObjectHideFlags: 0
@@ -3496,6 +3512,7 @@ GameObject:
   - component: {fileID: 1187010581}
   - component: {fileID: 1187010580}
   - component: {fileID: 1187010583}
+  - component: {fileID: 1187010584}
   m_Layer: 0
   m_Name: ServiceManager
   m_TagString: Untagged
@@ -3555,6 +3572,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0f10518df615b945b51dc0e0583efcd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon.SelectedWeapon
+  onWeaponSelectionChanged:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1187010584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1187010579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71e0a1a5b391024ca4f9617383bdc92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Buffables.WeaponBuffer
+  buffComposit:
+    baseDamageMultiplier:
+      value: 0
+      buffs: []
+    elementalDamage: []
+    criticalChance:
+      value: 0
+      buffs: []
+    criticalDamage:
+      value: 0
+      buffs: []
+    statusChance:
+      value: 0
+      buffs: []
+    statusDamage:
+      value: 0
+      buffs: []
+    statusDuration:
+      value: 0
+      buffs: []
 --- !u!1001 &1190098007
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3690,7 +3742,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000060014805}
+  m_AnchoredPosition: {x: 0, y: 0.0008989452}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1218734140
@@ -4213,7 +4265,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 439544325}
   m_HandleRect: {fileID: 439544324}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:

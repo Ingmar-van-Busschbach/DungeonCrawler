@@ -1,13 +1,12 @@
 using Buffables;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace XP
 {
     public class LevelUpGiver : MonoBehaviour
     {
-        [SerializeField] private LevelUpBonus level2;
-        [SerializeField] private LevelUpBonus level3;
-        [SerializeField] private LevelUpBonus level4;
+        [SerializeField] private List<LevelUpBonus> levelUpBuffs;
         [SerializeField] private XPContainer xpContainer;
 
         private void OnEnable()
@@ -23,20 +22,7 @@ namespace XP
         public void OnLevelUp(int currentLevel)
         {
             Debug.Log("Level up received! Level " + currentLevel);
-            switch (currentLevel)
-            {
-                case 0:
-                    break;
-                case 1:
-                    ServiceLocator.GetService<WeaponBuffer>().AddBuff(level2.buff, level2.buffCategory);
-                    break;
-                case 2:
-                    ServiceLocator.GetService<WeaponBuffer>().AddBuff(level3.buff, level3.buffCategory);
-                    break;
-                case 3:
-                    ServiceLocator.GetService<WeaponBuffer>().AddBuff(level4.buff, level4.buffCategory);
-                    break;
-            }
+            ServiceLocator.GetService<WeaponBuffer>().AddBuff(levelUpBuffs[currentLevel-1].buff, levelUpBuffs[currentLevel-1].buffCategory);
         }
     }
 }

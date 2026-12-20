@@ -42,7 +42,10 @@ namespace UI
         {
             for (int i = 0; i < listParent.childCount; i++)
             {
-                Destroy(listParent.GetChild(i).gameObject);
+                if (listParent.GetChild(i).TryGetComponent<StatusEntryPresenter>(out StatusEntryPresenter statusEntryPresenter))
+                {
+                    Destroy(statusEntryPresenter.gameObject);
+                }
             }
             toPresent.Clear();
             for (int i = 0; i < list.Count; i++)

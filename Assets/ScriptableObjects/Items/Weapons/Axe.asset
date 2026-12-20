@@ -36,7 +36,7 @@ MonoBehaviour:
       value: 45
       buffs: []
     criticalDamage:
-      value: 1.25
+      value: 1.4
       buffs: []
     statusChance:
       value: 15

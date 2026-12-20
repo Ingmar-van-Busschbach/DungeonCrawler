@@ -1,5 +1,6 @@
 using Damage;
 using Inventory;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Weapon;
@@ -11,6 +12,8 @@ namespace Buffables
         public DamageStruct buffComposit;
         private SelectedWeapon selectedWeapon;
         private List<FloatBuff> buffs = new();
+
+        public event Action<List<FloatBuff>> onBuffsChanged;
 
         private void OnEnable()
         {
@@ -58,6 +61,7 @@ namespace Buffables
             {
                 selectedWeapon.selectedWeapon.damageSettings = ApplyBuffs(selectedWeapon.selectedWeapon.damageSettings);
             }
+            onBuffsChanged?.Invoke(buffs);
         }
 
         public DamageStruct ApplyBuffs(DamageStruct baseDamageStruct)
